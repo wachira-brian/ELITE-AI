@@ -25,10 +25,14 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Prepare site files
+        run: |
+          mkdir -p dist
+          cp index.html styles.css script.js logo.jpeg handshake-ai.png Afterquery.webp mercor.svg meridial.png outlier.jpg telus.png icons8-canada-48.png icons8-great-britain-48.png icons8-us-flag-48.png "icons8-whatsapp-64 (1).png" icons8-facebook-50.png dist/
       - name: Upload site files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
